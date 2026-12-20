@@ -44,8 +44,29 @@ jobs:
       - name: Build application
         run: npm run build
 
+      - name: Build Docker images
+        run: docker compose -p mybooks build
+
+      - name: Scan application image
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: mybooks-app:latest
+          format: table
+          exit-code: "1"
+          vuln-type: os,library
+          severity: HIGH,CRITICAL
+
+      - name: Scan database image
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: mybooks-db:latest
+          format: table
+          exit-code: "1"
+          vuln-type: os,library
+          severity: HIGH,CRITICAL
+
       - name: Start application
-        run: docker compose up -d --build --wait
+        run: docker compose -p mybooks up -d --wait
         env:
           DB_ROOT_PASSWORD: testrootpassword
           DB_NAME: mybooks
