@@ -1,0 +1,146 @@
+/* General settings */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #f4f6fb;
+  color: #1e293b;
+}
+
+/* Header */
+header {
+  background-color: #1e293b;
+  color: white;
+  padding: 35px 8%;
+}
+
+header h1 {
+  margin: 0 0 10px;
+  font-size: 32px;
+}
+
+header p {
+  margin: 0;
+  color: #cbd5e1;
+}
+
+/* Main content */
+main {
+  max-width: 1100px;
+  margin: 35px auto;
+  padding: 0 25px;
+}
+
+section {
+  background-color: white;
+  padding: 25px;
+  margin-bottom: 25px;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+}
+
+section h2 {
+  margin-top: 0;
+  color: #1e293b;
+}
+
+/* Books list */
+#books-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+}
+
+#books-list > div {
+  padding: 20px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background-color: #f8fafc;
+}
+
+#books-list h3 {
+  margin-top: 0;
+  color: #334155;
+}
+
+#books-list p {
+  color: #64748b;
+  font-size: 14px;
+}
+
+/* Responsive design */
+@media (max-width: 600px) {
+  header {
+    padding: 25px 20px;
+  }
+
+  main {
+    margin-top: 20px;
+    padding: 0 15px;
+  }
+
+  section {
+    padding: 18px;
+  }
+}
+
+/* Add book form */
+#book-form {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr) auto;
+  gap: 15px;
+  align-items: center;
+}
+
+#book-form input {
+  width: 100%;
+  min-width: 0;
+  padding: 13px 15px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 15px;
+  outline: none;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+#book-form input:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+}
+
+#book-form button {
+  padding: 13px 24px;
+  border: none;
+  border-radius: 8px;
+  background-color: #2563eb;
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.2s;
+}
+
+#book-form button:hover {
+  background-color: #1d4ed8;
+}
+
+/* Form message */
+#form-message {
+  margin-bottom: 15px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+#form-message.success {
+  color: #16a34a;
+}
+
+#form-message.error {
+  color: #dc2626;
+}
