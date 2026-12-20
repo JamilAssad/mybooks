@@ -46,6 +46,11 @@ jobs:
 
       - name: Build Docker images
         run: docker compose -p mybooks build
+        env:
+          DB_ROOT_PASSWORD: testrootpassword
+          DB_NAME: mybooks
+          DB_USER: mybooks
+          DB_PASSWORD: testpassword
 
       - name: Scan application image
         uses: aquasecurity/trivy-action@v0.36.0
