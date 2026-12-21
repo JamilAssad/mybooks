@@ -1,0 +1,3 @@
+mybooks-cloudsystem.austriaeast.cloudapp.azure.com {
+    reverse_proxy app:3000
+}
