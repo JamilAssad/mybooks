@@ -11,4 +11,8 @@ describe("Health endpoint", () => {
     assert.equal(data.status, "OK");
     assert.equal(data.database, "Connected");
   });
+
+  it("should fail intentionally for CI demonstration", () => {
+    assert.equal(1, 2);
+  });
 });
